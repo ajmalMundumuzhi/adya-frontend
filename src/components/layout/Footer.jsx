@@ -7,8 +7,7 @@ import SocialLinks from "../common/SocialLinks";
 import FooterSection from "./FooterSection";
 import {
   COMPANY_LINKS,
-  SERVICE_LINKS,
-  SHOP_LINKS
+  SERVICE_LINKS
 } from "../../config/navigation";
 import { RATES_DISCLAIMER } from "../../config/currency";
 import { SITE } from "../../config/site";
@@ -19,7 +18,6 @@ const DEFAULT_SETTINGS = {
   shopTitle: "Shop",
   serviceTitle: "Customer Service",
   companyTitle: "Company",
-  shopLinks: SHOP_LINKS,
   serviceLinks: SERVICE_LINKS.filter(link => link.to !== "/faqs"),
   companyLinks: COMPANY_LINKS,
   copyrightText: "All rights reserved.",
@@ -31,6 +29,7 @@ const DEFAULT_SETTINGS = {
 export default function Footer() {
   const { country } = useCurrency();
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -44,7 +43,6 @@ export default function Footer() {
           setSettings({
             ...DEFAULT_SETTINGS,
             ...saved,
-            shopLinks: saved.shopLinks || DEFAULT_SETTINGS.shopLinks,
             serviceLinks:
               saved.serviceLinks || DEFAULT_SETTINGS.serviceLinks,
             companyLinks:
@@ -56,12 +54,38 @@ export default function Footer() {
       }
     }
 
+    async function loadCategories() {
+      try {
+        const response = await api.get("/categories");
+        const data = response.data?.data || [];
+
+        if (active) {
+          setCategories(
+            data.filter(
+              category =>
+                category.isActive !== false &&
+                !category.parentId &&
+                category.slug
+            )
+          );
+        }
+      } catch (error) {
+        console.error("Failed to load footer categories:", error);
+      }
+    }
+
     loadSettings();
+    loadCategories();
 
     return () => {
       active = false;
     };
   }, []);
+
+  const shopLinks = categories.map(category => ({
+    label: category.name,
+    to: `/shop?category=${encodeURIComponent(category.slug)}`
+  }));
 
   const designerUrl = /^https?:\/\//i.test(settings.designerUrl)
     ? settings.designerUrl
@@ -88,7 +112,7 @@ export default function Footer() {
 
           <FooterSection
             title={settings.shopTitle}
-            links={settings.shopLinks}
+            links={shopLinks}
           />
 
           <FooterSection

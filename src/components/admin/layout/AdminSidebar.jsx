@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -10,7 +11,7 @@ import {
   Store,
   Image,
   Star,
-  X,
+  X
 } from "lucide-react";
 
 const navigation = [
@@ -22,7 +23,7 @@ const navigation = [
   { label: "Categories", path: "/admin/categories", icon: Tags },
   { label: "Inventory", path: "/admin/inventory", icon: Package },
   { label: "Reviews", path: "/admin/reviews", icon: Star },
-  { label: "Settings", path: "/admin/settings", icon: Settings },
+  { label: "Settings", path: "/admin/settings", icon: Settings }
 ];
 
 export default function AdminSidebar({ isOpen, onClose }) {
@@ -92,6 +93,7 @@ export default function AdminSidebar({ isOpen, onClose }) {
               <Store size={17} />
               <span className="text-xs font-semibold">ADYA Store</span>
             </div>
+
             <p className="mt-2 text-xs leading-relaxed text-[#927e6e]">
               Manage your store from one place.
             </p>

@@ -7,7 +7,6 @@ import {
 import {
   COMPANY_LINKS,
   SERVICE_LINKS,
-  SHOP_LINKS,
 } from "../../../../config/navigation";
 import { SITE } from "../../../../config/site";
 
@@ -16,7 +15,7 @@ const DEFAULT_SETTINGS = {
   shopTitle: "Shop",
   serviceTitle: "Customer Service",
   companyTitle: "Company",
-  shopLinks: SHOP_LINKS,
+  // shopLinks: SHOP_LINKS,
   serviceLinks: SERVICE_LINKS.filter((link) => link.to !== "/faqs"),
   companyLinks: COMPANY_LINKS,
   copyrightText: "All rights reserved.",
@@ -27,7 +26,7 @@ const DEFAULT_SETTINGS = {
 
 function Field({ label, value, onChange, multiline = false, type = "text" }) {
   const className =
-    "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-gray-900";
+    "w-full px-4 py-3 text-sm transition bg-white border border-gray-200 rounded-lg outline-none focus:border-gray-900";
 
   return (
     <div className="space-y-2">
@@ -73,13 +72,13 @@ function LinkEditor({ title, links, onChange }) {
   }
 
   return (
-    <div className="rounded-xl border border-gray-100 bg-white p-6">
-      <div className="mb-5 flex items-center justify-between gap-3">
+    <div className="p-6 bg-white border border-gray-100 rounded-xl">
+      <div className="flex items-center justify-between gap-3 mb-5">
         <h3 className="text-base font-semibold text-gray-900">{title}</h3>
         <button
           type="button"
           onClick={addLink}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
         >
           Add Link
         </button>
@@ -105,7 +104,7 @@ function LinkEditor({ title, links, onChange }) {
               <button
                 type="button"
                 onClick={() => removeLink(index)}
-                className="w-full rounded-lg border border-red-200 px-3 py-3 text-sm font-medium text-red-600 hover:bg-red-50 md:w-auto"
+                className="w-full px-3 py-3 text-sm font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 md:w-auto"
               >
                 Remove
               </button>
@@ -139,7 +138,7 @@ export default function FooterSettings() {
           setSettings({
             ...DEFAULT_SETTINGS,
             ...response.value,
-            shopLinks: response.value.shopLinks || DEFAULT_SETTINGS.shopLinks,
+            // shopLinks: response.value.shopLinks || DEFAULT_SETTINGS.shopLinks,
             serviceLinks:
               response.value.serviceLinks || DEFAULT_SETTINGS.serviceLinks,
             companyLinks:
@@ -175,7 +174,7 @@ export default function FooterSettings() {
     event.preventDefault();
 
     const allLinks = [
-      ...settings.shopLinks,
+      // ...settings.shopLinks,
       ...settings.serviceLinks,
       ...settings.companyLinks,
     ];
@@ -204,7 +203,7 @@ export default function FooterSettings() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-gray-100 bg-white p-8 text-sm text-gray-500">
+      <div className="p-8 text-sm text-gray-500 bg-white border border-gray-100 rounded-xl">
         Loading footer settings...
       </div>
     );
@@ -212,7 +211,7 @@ export default function FooterSettings() {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <div className="rounded-xl border border-gray-100 bg-white p-6">
+      <div className="p-6 bg-white border border-gray-100 rounded-xl">
         <div className="mb-6">
           <h3 className="text-base font-semibold text-gray-900">
             Footer Information
@@ -256,7 +255,7 @@ export default function FooterSettings() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-gray-100 bg-white p-6">
+      <div className="p-6 bg-white border border-gray-100 rounded-xl">
         <h3 className="mb-5 text-base font-semibold text-gray-900">
           Footer Section Headings
         </h3>
@@ -280,11 +279,11 @@ export default function FooterSettings() {
         </div>
       </div>
 
-      <LinkEditor
+      {/* <LinkEditor
         title="Shop Links"
         links={settings.shopLinks}
         onChange={(value) => updateField("shopLinks", value)}
-      />
+      /> */}
 
       <LinkEditor
         title="Customer Service Links"
@@ -299,13 +298,13 @@ export default function FooterSettings() {
       />
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+        <p className="px-4 py-3 text-sm text-red-600 rounded-lg bg-red-50">
           {error}
         </p>
       )}
 
       {success && (
-        <p className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
+        <p className="px-4 py-3 text-sm text-green-700 rounded-lg bg-green-50">
           {success}
         </p>
       )}
@@ -314,7 +313,7 @@ export default function FooterSettings() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="px-6 py-3 text-sm font-medium text-white transition bg-gray-900 rounded-lg hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save Footer Settings"}
         </button>

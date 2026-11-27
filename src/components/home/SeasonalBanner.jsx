@@ -13,10 +13,10 @@ export default function SeasonalBanner() {
           src={seasonalBanner.image}
           alt={seasonalBanner.imageAlt}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
+          className="absolute inset-0 object-cover w-full h-full"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#493829]/95 via-[#493829]/75 to-[#493829]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#493829]/90 via-[#493829]/55 to-transparent" />
 
         <div className="relative max-w-2xl px-6 py-14 text-[#F8F3E8] sm:px-10 sm:py-20 lg:px-14 lg:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#D4BC98]">

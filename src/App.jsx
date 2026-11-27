@@ -17,6 +17,8 @@ import Policy from "./pages/Policy";
 import RefundPolicy from "./pages/RefundPolicy";
 import Checkout from "./pages/Checkout";
 import CustomerInvoicePage from "./pages/CustomerInvoicePage";
+import ForgotPassword from "./pages/ForgetPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminProtectedRoute from "./components/admin/layout/AdminProtectedRoutes";
@@ -60,7 +62,9 @@ export default function App() {
           path="account/orders/:id/invoice"
           element={<CustomerInvoicePage />}
         />
-      </Route>
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        </Route>
 
       <Route path="admin">
         <Route

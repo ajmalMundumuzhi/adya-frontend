@@ -1,5 +1,6 @@
+
 import { useCallback, useEffect, useState } from "react";
-import { Star, MessageSquare, LoaderCircle } from "lucide-react";
+import { Star, MessageSquare, LoaderCircle, Play } from "lucide-react";
 import ReviewForm from "./ReviewForm";
 import { getProductReviews } from "../../services/reviews.service";
 
@@ -97,13 +98,22 @@ export default function ReviewSection({ productId }) {
         </div>
       ) : (
         <>
+          {error && (
+            <p
+              role="alert"
+              className="mt-5 rounded-lg bg-[#FBEFED] p-4 text-sm text-[#A13A35]"
+            >
+              {error}
+            </p>
+          )}
+
           <div className="mt-7 grid gap-6 rounded-lg border border-[#E9E0D5] bg-white p-5 sm:grid-cols-[180px_1fr] sm:p-7">
             <div className="flex flex-col items-center justify-center border-b border-[#EEE7DE] pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
               <span className="font-serif text-5xl text-[#4B2927]">
                 {averageRating.toFixed(1)}
               </span>
 
-              <div className="flex gap-1 mt-2">
+              <div className="mt-2 flex gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
@@ -158,15 +168,6 @@ export default function ReviewSection({ productId }) {
             </div>
           </div>
 
-          {error && (
-            <p
-              role="alert"
-              className="mt-5 rounded-lg bg-[#FBEFED] p-4 text-sm text-[#A13A35]"
-            >
-              {error}
-            </p>
-          )}
-
           <div className="mt-8">
             {totalReviews > 0 ? (
               <div className="divide-y divide-[#E9E0D5]">
@@ -212,7 +213,7 @@ export default function ReviewSection({ productId }) {
 
                     {Array.isArray(review.images) &&
                       review.images.length > 0 && (
-                        <div className="flex flex-wrap gap-3 mt-4">
+                        <div className="mt-4 flex flex-wrap gap-3">
                           {review.images.map((image, index) =>
                             image?.url ? (
                               <a
@@ -226,13 +227,32 @@ export default function ReviewSection({ productId }) {
                                   src={image.url}
                                   alt={`Customer review photo ${index + 1}`}
                                   loading="lazy"
-                                  className="object-cover w-full h-full transition duration-300 hover:scale-105"
+                                  className="h-full w-full object-cover transition duration-300 hover:scale-105"
                                 />
                               </a>
                             ) : null
                           )}
                         </div>
                       )}
+
+                    {review.video?.url && (
+                      <div className="mt-5 max-w-xl">
+                        <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[#A77B27]">
+                          <Play size={13} />
+                          Customer video
+                        </div>
+
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="aspect-video w-full rounded-lg border border-[#E9E0D5] bg-black object-contain"
+                        >
+                          <source src={review.video.url} />
+                          Your browser does not support video playback.
+                        </video>
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>

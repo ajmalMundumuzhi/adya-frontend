@@ -46,3 +46,20 @@ export function getCurrentCustomer() {
 export function getCustomerToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
+
+export async function requestPasswordReset(email) {
+  const response = await api.post("/users/forgot-password", {
+    email: email.trim().toLowerCase(),
+  });
+
+  return response.data;
+}
+
+export async function resetCustomerPassword(token, password) {
+  const response = await api.post("/users/reset-password", {
+    token,
+    password,
+  });
+
+  return response.data;
+}

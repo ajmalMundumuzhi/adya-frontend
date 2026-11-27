@@ -96,7 +96,18 @@ export async function getProductById(id) {
 
 export async function getCategories() {
   const response = await api.get("/categories");
-  return response.data.data ?? [];
+
+  if (!response.data?.success) {
+    throw new Error(
+      response.data?.message || "Unable to load categories"
+    );
+  }
+
+  return Array.isArray(response.data.data)
+    ? response.data.data.filter(
+        category => category.isActive === true
+      )
+    : [];
 }
 
 export async function getOffers() {
