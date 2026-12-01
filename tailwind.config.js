@@ -12,6 +12,10 @@ export default {
         },
         gold: { DEFAULT: '#B8923A', light: '#E0C27A' },
         ink: '#1F1A17',
+
+        // ESTÉE logo palette
+        cream: '#F2EFE6',
+        cocoa: { DEFAULT: '#59320E', soft: '#7A5A3C' },
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],

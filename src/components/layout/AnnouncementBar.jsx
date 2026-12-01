@@ -1,53 +1,66 @@
-
 import { useEffect, useState } from 'react';
-import SocialLinks from '../common/SocialLinks';
-import useCurrency from '../../hooks/useCurrency';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function AnnouncementBar({ messages, intervalMs = 5000 }) {
+const DEFAULT_MESSAGES = ['Cash on Delivery Available'];
+
+// Accepts strings or { id, text } objects
+const toText = (m) => (typeof m === 'string' ? m : m?.text ?? '');
+
+export default function AnnouncementBar({ messages }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const { formatPrice } = useCurrency();
-  const total = messages.length;
+
+  const source =
+    Array.isArray(messages) && messages.length > 0 ? messages : DEFAULT_MESSAGES;
+  const items = source.map(toText).filter(Boolean);
+  const count = items.length;
+
+  const go = (step) => setIndex((i) => (i + step + count) % count);
 
   useEffect(() => {
-    if (paused || total < 2) return undefined;
-    const timer = setInterval(() => setIndex((current) => (current + 1) % total), intervalMs);
-    return () => clearInterval(timer);
-  }, [paused, total, intervalMs]);
+    if (count < 2 || paused) return undefined;
+    const id = setInterval(() => setIndex((i) => (i + 1) % count), 4000);
+    return () => clearInterval(id);
+  }, [count, paused]);
 
-  if (total === 0) return null;
-  const message = messages[index % total];
+  if (count === 0) return null;
 
   return (
     <div
-      role="region"
-      aria-label="Announcements"
-      className="border-b border-[#B49A68]/40 bg-[#D4BC98] text-[#493829]"
+      className="relative flex h-12 items-center justify-center bg-[#59320E] px-12 text-[#F2EFE6]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      role="region"
+      aria-label="Announcements"
     >
-      <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-center gap-4 px-4 py-1.5 sm:px-6 md:justify-between lg:px-8">
-        <p
-          key={message.id}
-          className="animate-fade-in text-center text-xs font-medium leading-snug tracking-wide text-[#493829] sm:text-sm md:text-left"
+      {count > 1 && (
+        <button
+          type="button"
+          aria-label="Previous announcement"
+          onClick={() => go(-1)}
+          className="absolute left-3 p-1.5 text-[#F2EFE6] hover:opacity-70 sm:left-5"
         >
-          {message.text}
-          {message.amountInr ? (
-            <>
-              {' '}
-              <strong className="font-semibold text-[#493829]">
-                {formatPrice(message.amountInr)}
-              </strong>
-            </>
-          ) : null}
-        </p>
-        <SocialLinks
-          className="-my-1 hidden shrink-0 md:flex"
-          itemClassName="text-[#493829] hover:bg-[#F8F3E8]/50 hover:text-[#B49A68]"
-        />
-      </div>
+          <ChevronLeft size={18} aria-hidden="true" />
+        </button>
+      )}
+
+      <p
+        className="truncate text-sm font-medium tracking-wide text-[#F2EFE6]"
+        aria-live="polite"
+      >
+        {items[index % count]}
+      </p>
+
+      {count > 1 && (
+        <button
+          type="button"
+          aria-label="Next announcement"
+          onClick={() => go(1)}
+          className="absolute right-3 p-1.5 text-[#F2EFE6] hover:opacity-70 sm:right-5"
+        >
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }
