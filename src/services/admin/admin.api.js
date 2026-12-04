@@ -8,7 +8,7 @@ const adminApi = axios.create({
 });
 
 adminApi.interceptors.request.use((config) => {
-  const token = localStorage.getItem("adya-admin-token");
+  const token = localStorage.getItem("ESTEE-admin-token");
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

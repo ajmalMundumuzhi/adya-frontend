@@ -13,11 +13,11 @@ import {
   clearCustomerCart,
 } from "../services/cart.service";
 
-const CART_STORAGE_KEY = "adya-cart";
+const CART_STORAGE_KEY = "ESTEE-cart";
 const MAX_QUANTITY = 9;
 
 function getCustomerToken() {
-  return localStorage.getItem("adya-customer-token");
+  return localStorage.getItem("ESTEE-customer-token");
 }
 
 function getStoredGuestCart() {
@@ -284,12 +284,12 @@ export default function CartProvider({ children }) {
       }
     };
 
-    window.addEventListener("adya-auth-change", handleAuthChange);
+    window.addEventListener("ESTEE-auth-change", handleAuthChange);
 
     return () => {
       active = false;
       window.removeEventListener(
-        "adya-auth-change",
+        "ESTEE-auth-change",
         handleAuthChange,
       );
     };

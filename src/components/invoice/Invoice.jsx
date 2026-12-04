@@ -72,7 +72,7 @@ export default function Invoice({ order, onBack }) {
       await html2pdf()
         .set({
           margin: [8, 8, 8, 8],
-          filename: `ADYA-Invoice-${invoiceNumber}.pdf`,
+          filename: `ESTEE-Invoice-${invoiceNumber}.pdf`,
           image: {
             type: "jpeg",
             quality: 0.98
@@ -143,7 +143,7 @@ export default function Invoice({ order, onBack }) {
           <div className="flex items-center">
             <img
               src="/images/logo.png"
-              alt="ADYA Heritage & Elegance"
+              alt="ESTEE"
               className="h-16 w-auto object-contain"
             />
           </div>
@@ -292,7 +292,7 @@ export default function Invoice({ order, onBack }) {
         </section>
 
         <footer className="pt-5 mt-12 text-xs text-center text-gray-500 border-t border-gray-200">
-          <p>Thank you for shopping with ADYA.</p>
+          <p>Thank you for shopping with ESTEE.</p>
           <p className="mt-1">We appreciate your trust in us.</p>
         </footer>
       </div>

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
-const CART_STORAGE_KEY = "adya-cart";
+const CART_STORAGE_KEY = "ESTEE-cart";
 
 function createLineId(product) {
   return [

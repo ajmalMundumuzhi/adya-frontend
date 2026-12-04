@@ -12,7 +12,7 @@ export const DEFAULT_HOMEPAGE_SETTINGS = {
   collection: {
     eyebrow: "LOVED CLASSICS",
     title: "Best Sellers",
-    description: "Discover timeless pieces from the ADYA collection.",
+    description: "Discover timeless pieces from the ESTEE collection.",
     linkLabel: "Shop all sarees",
   },
   category: {
@@ -26,9 +26,9 @@ export const DEFAULT_HOMEPAGE_SETTINGS = {
   brandStory: {
     image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1300&q=85",
     imageAlt: "Detail of richly textured traditional Indian fabric",
-    eyebrow: "The ADYA point of view",
+    eyebrow: "The ESTEE point of view",
     title: "A story of texture, colour and belonging.",
-    paragraphOne: "A saree can hold a memory, mark a new beginning or simply make an ordinary day feel special. ADYA brings together a considered edit of Indian-inspired drapes for the moments you make your own.",
+    paragraphOne: "A saree can hold a memory, mark a new beginning or simply make an ordinary day feel special. ESTEE brings together a considered edit of Indian-inspired drapes for the moments you make your own.",
     paragraphTwo: "Our story is still being written. Explore the collection and find the pieces that speak to your personal style.",
     linkLabel: "Discover our story",
   },
@@ -63,7 +63,7 @@ export const DEFAULT_HOMEPAGE_SETTINGS = {
     },
   ],
   newsletter: {
-    eyebrow: "Letters from ADYA",
+    eyebrow: "Letters from ESTEE",
     title: "A little elegance in your inbox.",
     description: "Be the first to discover new arrivals, pastel edits and styling inspiration.",
     placeholder: "Your email address",

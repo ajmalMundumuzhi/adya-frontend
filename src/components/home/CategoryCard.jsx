@@ -27,7 +27,7 @@ export default function CategoryCard({
             <p className="text-[10px] font-medium uppercase tracking-[0.24em]">
               Discover the collection
             </p>
-            <h3 className="mt-2 font-display text-2xl sm:text-3xl">
+            <h3 className="mt-2 text-2xl font-display sm:text-3xl">
               {category.name}
             </h3>
             <p className="mt-2 text-sm text-[#F8F3E8]/85">
@@ -53,7 +53,7 @@ export default function CategoryCard({
           src={category.image}
           alt={category.alt}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#493829]/65 via-transparent to-transparent" />

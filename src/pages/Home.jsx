@@ -10,6 +10,10 @@ import Newsletter from "../components/home/Newsletter";
 import SeasonalBanner from "../components/home/SeasonalBanner";
 import useHomepageSettings from "../hooks/useHomeSettings";
 import { getProducts } from "../services/store.service";
+import HighlightsMarquee from "../components/home/HighlightsMarquee";
+import AboutSection from "../components/home/AboutSection";
+import FaqSection from "../components/home/FaqSection";
+
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -64,15 +68,17 @@ export default function Home() {
     <div>
       <HeroSlideshow />
       <CategorySection />
-
+      
       <ProductSection
-        eyebrow={homepage.arrivals.eyebrow}
-        title={homepage.arrivals.title}
-        description={homepage.arrivals.description}
-        products={arrivals}
+        eyebrow="LOVED CLASSICS"
+        title="Bestsellers"
+        description="Discover timeless pieces from the ESTEE collection."
+        products={bestsellers}
         linkTo="/shop"
-        linkLabel={homepage.arrivals.linkLabel}
+        linkLabel="Shop all sarees"
+        tone="soft"
       />
+      
 
       {loading && (
         <p className="py-8 text-sm text-center text-gray-500">
@@ -84,22 +90,24 @@ export default function Home() {
         <p className="py-8 text-sm text-center text-red-600">{error}</p>
       )}
 
-      <BrandStory />
+      {/* <BrandStory /> */}
       
       <ProductSection
-        eyebrow="LOVED CLASSICS"
-        title="Bestsellers"
-        description="Discover timeless pieces from the ADYA collection."
-        products={bestsellers}
+        eyebrow={homepage.arrivals.eyebrow}
+        title={homepage.arrivals.title}
+        description={homepage.arrivals.description}
+        products={arrivals}
         linkTo="/shop"
-        linkLabel="Shop all sarees"
-        tone="soft"
+        linkLabel={homepage.arrivals.linkLabel}
       />
+      <HighlightsMarquee />
+      <AboutSection />
 
-      <SeasonalBanner />
-      <TrustBenefits />
+      {/* <SeasonalBanner /> */}
+      {/* <TrustBenefits /> */}
       {/* <Testimonials /> */}
-      <Newsletter />
+      {/* <Newsletter /> */}
+      <FaqSection />
     </div>
   );
 }

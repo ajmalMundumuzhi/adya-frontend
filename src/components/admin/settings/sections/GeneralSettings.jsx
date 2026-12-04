@@ -7,12 +7,12 @@ import {
 } from "../../../../services/admin/settings.service";
 
 const DEFAULT_SETTINGS = {
-  name: "ADYA",
+  name: "ESTEE",
   tagline: "Sarees for Every Story",
   description:
     "A considered edit of Indian-inspired sarees for celebrations, everyday elegance and meaningful moments.",
   phone: "+91 98765 43210",
-  email: "support@houseofadya.com",
+  email: "support@houseofESTEE.com",
   logoUrl: "",
   faviconUrl: "",
 };
@@ -258,7 +258,7 @@ export default function GeneralSettings() {
             label="Website Name"
             value={settings.name}
             onChange={(value) => updateField("name", value)}
-            placeholder="ADYA"
+            placeholder="ESTEE"
           />
 
           <FormField
@@ -303,7 +303,7 @@ export default function GeneralSettings() {
             type="email"
             value={settings.email}
             onChange={(value) => updateField("email", value)}
-            placeholder="support@houseofadya.com"
+            placeholder="support@houseofESTEE.com"
           />
         </div>
       </div>

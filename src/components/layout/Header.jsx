@@ -11,7 +11,7 @@ export default function Header({ menuOpen, onOpenMenu }) {
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream text-cocoa shadow-[0_2px_12px_rgba(89,50,14,0.08)] md:static md:z-auto">
+    <header className="sticky top-0 z-50 bg-white text-cocoa shadow-[0_2px_12px_rgba(89,50,14,0.08)] md:static md:z-auto">
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-16 items-center justify-between gap-2 sm:h-20 lg:grid lg:h-28 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           <div className="flex items-center gap-1 lg:justify-self-start">

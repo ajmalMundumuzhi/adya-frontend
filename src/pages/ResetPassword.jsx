@@ -74,7 +74,7 @@ export default function ResetPassword() {
         <div className="hidden flex-col justify-between bg-[#493829] p-10 text-[#F8F3E8] md:flex lg:p-14">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-[#C8AE7A]">
-              ADYA
+              ESTEE
             </p>
 
             <h1 className="mt-12 font-serif text-4xl leading-tight lg:text-5xl">
@@ -85,7 +85,7 @@ export default function ResetPassword() {
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-[#E2D6C5]">
               A new beginning, with the same timeless elegance. Secure your
-              account and continue your ADYA journey.
+              account and continue your ESTEE journey.
             </p>
           </div>
 
@@ -118,7 +118,7 @@ export default function ResetPassword() {
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-[#82776E]">
-                Choose a new password for your ADYA account. It must be
+                Choose a new password for your ESTEE account. It must be
                 between 8 and 72 characters.
               </p>
             </div>

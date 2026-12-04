@@ -46,7 +46,7 @@ export default function AdminSidebar({ isOpen, onClose }) {
         <div className="flex h-20 items-center justify-between border-b border-[#eee8df] px-6">
           <div>
             <h1 className="text-2xl font-semibold tracking-[0.18em] text-[#4b2927]">
-              ADYA
+              ESTEE
             </h1>
             <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-[#9b806b]">
               Administration
@@ -91,7 +91,7 @@ export default function AdminSidebar({ isOpen, onClose }) {
           <div className="rounded-xl bg-[#f5f0e9] p-4">
             <div className="flex items-center gap-2 text-[#5b302e]">
               <Store size={17} />
-              <span className="text-xs font-semibold">ADYA Store</span>
+              <span className="text-xs font-semibold">ESTEE Store</span>
             </div>
 
             <p className="mt-2 text-xs leading-relaxed text-[#927e6e]">

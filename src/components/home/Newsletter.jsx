@@ -10,7 +10,7 @@ export default function Newsletter() {
   const [status, setStatus] = useState("idle");
   const homepage = useHomepageSettings();
   const newsletter = homepage.newsletter;
-  const messageId = "adya-newsletter-message";
+  const messageId = "ESTEE-newsletter-message";
 
   const submit = (event) => {
     event.preventDefault();
@@ -106,12 +106,12 @@ export default function Newsletter() {
             onSubmit={submit}
             className="mx-auto mt-8 max-w-4xl sm:mt-10"
           >
-            <label htmlFor="adya-newsletter-email" className="sr-only">
+            <label htmlFor="Estee-newsletter-email" className="sr-only">
               {newsletter.placeholder}
             </label>
 
             <input
-              id="adya-newsletter-email"
+              id="Estee-newsletter-email"
               name="email"
               type="email"
               autoComplete="email"

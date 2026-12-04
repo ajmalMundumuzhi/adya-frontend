@@ -329,7 +329,7 @@ export default function AddBanner() {
               className={inputClass}
               value={form.altText}
               onChange={(event) => updateField("altText", event.target.value)}
-              placeholder="Model wearing an ADYA silk saree"
+              placeholder="Model wearing an ESTEE silk saree"
             />
           </label>
 

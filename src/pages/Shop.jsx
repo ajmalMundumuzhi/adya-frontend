@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   SlidersHorizontal,
   ChevronDown,
@@ -16,6 +15,10 @@ const PAGE_SIZE = 9;
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
+  const [categoryNotFound, setCategoryNotFound] = useState(false);
 
   const [category, setCategory] = useState('All');
   const [color, setColor] = useState('All');
@@ -42,13 +45,13 @@ export default function Shop() {
         const data = await getCategories();
 
         if (!cancelled) {
-          setCategories(
-            data.filter((item) => item.isActive !== false)
-          );
+          setCategories(data.filter((item) => item.isActive !== false));
+          setCategoriesLoaded(true);
         }
       } catch (err) {
         if (!cancelled) {
           console.error('Category loading failed:', err);
+          setCategoriesLoaded(true);
         }
       }
     }
@@ -61,24 +64,36 @@ export default function Shop() {
   }, []);
 
   useEffect(() => {
-    const categorySlug = searchParams.get('category');
+    if (!categoriesLoaded) return;
 
-    if (!categorySlug) {
+    const requestedCategory = slug || searchParams.get('category');
+
+    if (!requestedCategory) {
       setCategory('All');
+      setCategoryNotFound(false);
       return;
     }
 
     const matchedCategory = categories.find(
-      (item) => item.slug === categorySlug
+      (item) => item.slug === requestedCategory || String(item._id) === requestedCategory
     );
 
     if (matchedCategory) {
       setCategory(matchedCategory._id);
+      setCategoryNotFound(false);
+      setPage(1);
+    } else {
+      setCategory('__NOT_FOUND__');
+      setCategoryNotFound(true);
       setPage(1);
     }
-  }, [categories, searchParams]);
+  }, [categories, categoriesLoaded, slug, searchParams]);
 
   useEffect(() => {
+    if (!categoriesLoaded || categoryNotFound) {
+      if (categoryNotFound) { setProducts([]); setTotal(0); setLoading(false); }
+      return undefined;
+    }
     let cancelled = false;
 
     async function loadProducts() {
@@ -168,6 +183,8 @@ export default function Shop() {
     inStockOnly,
     sortBy,
     page,
+    categoriesLoaded,
+    categoryNotFound,
   ]);
 
   const visibleProducts = products;
@@ -182,12 +199,18 @@ export default function Shop() {
     setSortBy('featured');
     setPage(1);
     setSearchParams({}, { replace: true });
+    if (slug) navigate('/shop', { replace: true });
   };
 
   const changeFilter = (setter, value) => {
     setter(value);
     setPage(1);
+    if (slug) navigate('/shop', { replace: true });
+    if (searchParams.has('category')) setSearchParams({}, { replace: true });
   };
+
+  const activeCategory = categories.find((item) => String(item._id) === String(category));
+  const pageTitle = category === 'All' ? 'All Sarees' : activeCategory?.name || 'Category';
 
   const filterContent = (
     <>
@@ -356,11 +379,11 @@ export default function Shop() {
     <main className="min-h-screen bg-ivory-50">
       <section className="border-b border-burgundy/5 bg-ivory-100 px-5 py-10 text-center sm:py-14">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-          The ADYA collection
+          The ESTEE collection
         </p>
 
         <h1 className="mt-3 font-display text-4xl text-burgundy sm:text-5xl">
-          All Sarees
+          {pageTitle}
         </h1>
 
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/65 sm:text-base">
@@ -380,7 +403,9 @@ export default function Shop() {
 
           <ChevronRight size={14} />
 
-          <span className="text-ink">All Sarees</span>
+          <Link to="/shop" className="hover:text-burgundy">Shop</Link>
+          <ChevronRight size={14} />
+          <span className="text-ink">{pageTitle}</span>
         </nav>
 
         <div className="flex items-center justify-between gap-4 border-b border-burgundy/10 pb-5 lg:hidden">
@@ -418,7 +443,7 @@ export default function Shop() {
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <p className="text-sm text-ink/60">
                 Showing {total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}
-                {'–'}
+                {'â€“'}
                 {Math.min(page * PAGE_SIZE, total)} of {total} products
               </p>
 
@@ -443,6 +468,10 @@ export default function Shop() {
               </label>
             </div>
 
+            {categoryNotFound && !loading && (
+              <p className="py-12 text-center text-sm text-ink/60">Category not found or inactive.</p>
+            )}
+
             {loading && (
               <p className="py-12 text-center text-sm text-ink/60">
                 Loading sarees...
@@ -462,7 +491,7 @@ export default function Shop() {
               />
             )}
 
-            {!loading && !error && visibleProducts.length === 0 && (
+            {!loading && !error && !categoryNotFound && visibleProducts.length === 0 && (
               <div className="py-20 text-center">
                 <h2 className="font-display text-2xl text-burgundy">
                   No sarees found

@@ -19,6 +19,7 @@ import Checkout from "./pages/Checkout";
 import CustomerInvoicePage from "./pages/CustomerInvoicePage";
 import ForgotPassword from "./pages/ForgetPassword";
 import ResetPassword from "./pages/ResetPassword";
+import CategoryPage from "./pages/CategoryPage";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminProtectedRoute from "./components/admin/layout/AdminProtectedRoutes";
@@ -45,6 +46,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
         <Route path="shop" element={<Shop />} />
+        <Route path="shop/:slug" element={<Shop />} />
         <Route path="product/:id" element={<ProductDetails />} />
         <Route path="cart" element={<Cart />} />
         <Route path="wishlist" element={<Wishlist />} />
@@ -62,6 +64,7 @@ export default function App() {
           path="account/orders/:id/invoice"
           element={<CustomerInvoicePage />}
         />
+        <Route path="categories/:slug" element={<CategoryPage />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         </Route>

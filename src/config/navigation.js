@@ -5,16 +5,10 @@ export const PRIMARY_NAV = [
   { key: "home", label: "Home", to: "/" },
   { key: "shop", label: "Shop All", to: "/shop" },
   {
-    key: "sarees",
-    label: "Sarees",
-    to: "/sarees",
+    key: "collections",
+    label: "Collections",
     dynamic: true
   },
-  // {
-  //   key: "collections",
-  //   label: "Collections",
-  //   to: "/collections"
-  // },
   { key: "story", label: "Our Story", to: "/our-story" }
 ];
 
@@ -43,6 +37,6 @@ export const SOCIAL_LINKS = [
   {
     key: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/adyabyanjana?psln=MW9oMWFoZnJpMHE3bQ%3D%3D&utm_source=qr"
+    href: "https://www.instagram.com/"
   }
 ];

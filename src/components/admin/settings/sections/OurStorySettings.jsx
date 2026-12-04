@@ -7,19 +7,19 @@ import {
 
 const DEFAULT_SETTINGS = {
   eyebrow: "Our Story",
-  title: "Welcome to Adya by Anjana",
+  title: "Welcome to ESTEE by Anjana",
   subtitle:
     "Every woman is unique. Her saree should feel just as special.",
   image: "/images/about image.webp",
   imageAlt: "Beautifully embroidered Indian saree in soft pastel tones",
   introductionOne:
-    "I’m Anjana Karun—a civil engineer, a mother, and the founder of Adya by Anjana.",
+    "I’m Anjana Karun—a civil engineer, a mother, and the founder of ESTEE by Anjana.",
   introductionTwo:
     "My love for sarees began in a small village in Kerala, where I grew up admiring the colours, textures and intricate details that give each saree its character. I was fascinated by how a woman could make a saree her own through the way she wore and styled it.",
   introductionThree:
-    "As I built my life in Australia, that love remained close to me. Alongside my engineering career and motherhood, sharing styling ideas through YouTube and Instagram gave me a way to express my creativity—and eventually inspired Adya by Anjana.",
+    "As I built my life in Australia, that love remained close to me. Alongside my engineering career and motherhood, sharing styling ideas through YouTube and Instagram gave me a way to express my creativity—and eventually inspired ESTEE by Anjana.",
   introductionFour:
-    "Adya is a personal expression of everything I love about sarees: soft colours, thoughtful details and the joy of finding a piece that feels uniquely yours. Every saree is handpicked by me, with the hope that it helps you express your individuality with elegance and confidence.",
+    "ESTEE is a personal expression of everything I love about sarees: soft colours, thoughtful details and the joy of finding a piece that feels uniquely yours. Every saree is handpicked by me, with the hope that it helps you express your individuality with elegance and confidence.",
   quote: "Personally handpicked. Chosen for its character.",
   selectionOne:
     "I personally select every saree in our collection, looking for something distinctive—a delicate pastel shade, an unexpected detail, a beautiful texture or a graceful drape.",
@@ -28,7 +28,7 @@ const DEFAULT_SETTINGS = {
   selectionThree:
     "My hope is that you discover a saree that feels unmistakably yours.",
   signature: "With love, Anjana",
-  founderTitle: "Founder, Adya by Anjana",
+  founderTitle: "Founder, ESTEE by Anjana",
   missionTitle: "Our Mission",
   missionDescription:
     "To celebrate every woman’s individuality through personally handpicked sarees, chosen for distinctive colours, beautiful details and graceful drapes.",

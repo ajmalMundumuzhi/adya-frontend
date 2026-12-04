@@ -71,7 +71,7 @@ export default function PaymentSuccess() {
               Payment Successful!
             </h1>
             <p className="mb-4 text-gray-600">
-              Thank you for shopping with ADYA. Your order has been confirmed.
+              Thank you for shopping with ESTEE. Your order has been confirmed.
             </p>
             <p className="mb-6 text-sm text-gray-500">
               Order ID: {payment?.orderId}

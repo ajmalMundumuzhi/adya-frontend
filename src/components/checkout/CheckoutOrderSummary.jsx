@@ -77,7 +77,7 @@ export default function CheckoutOrderSummary({
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center text-xs text-stone-400">
-                    ADYA
+                    ESTEE
                   </div>
                 )}
               </div>

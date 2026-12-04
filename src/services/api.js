@@ -9,7 +9,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("adya-customer-token");
+  const token = localStorage.getItem("ESTEE-customer-token");
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

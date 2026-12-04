@@ -1,8 +1,8 @@
 
 import adminApi from "./admin.api";
 
-const TOKEN_KEY = "adya-admin-token";
-const USER_KEY = "adya-admin-user";
+const TOKEN_KEY = "ESTEE-admin-token";
+const USER_KEY = "ESTEE-admin-user";
 
 export async function adminLogin(credentials) {
   const response = await adminApi.post("/auth/login", credentials);
@@ -17,7 +17,7 @@ export async function adminLogin(credentials) {
   localStorage.setItem(TOKEN_KEY, data.token);
   localStorage.setItem(USER_KEY, JSON.stringify(data.admin));
 
-  window.dispatchEvent(new Event("adya-admin-auth-change"));
+  window.dispatchEvent(new Event("ESTEE-admin-auth-change"));
 
   return data.admin;
 }
@@ -43,5 +43,5 @@ export function adminLogout() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 
-  window.dispatchEvent(new Event("adya-admin-auth-change"));
+  window.dispatchEvent(new Event("ESTEE-admin-auth-change"));
 }

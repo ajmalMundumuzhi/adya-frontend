@@ -461,7 +461,7 @@ export default function AddProduct() {
               className={inputClass}
               value={form.name}
               onChange={(event) => updateField("name", event.target.value)}
-              placeholder="ADYA Heritage Silk Saree"
+              placeholder="ESTEE Heritage Silk Saree"
               required
             />
           </label>
@@ -471,7 +471,7 @@ export default function AddProduct() {
               className={inputClass}
               value={form.slug}
               onChange={(event) => updateField("slug", event.target.value)}
-              placeholder="adya-heritage-silk-saree"
+              placeholder="ESTEE-heritage-silk-saree"
             />
           </label>
           <label className={`${labelClass} sm:col-span-2`}>
@@ -823,7 +823,7 @@ export default function AddProduct() {
                             event.target.value
                           )
                         }
-                        placeholder="ADYA-MAR-FS"
+                        placeholder="ESTEE-MAR-FS"
                       />
                     </label>
                     <label className={labelClass}>

@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = [
   {
     key: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/adyabyanjana/",
+    href: "https://www.instagram.com/",
     enabled: true,
   },
   {

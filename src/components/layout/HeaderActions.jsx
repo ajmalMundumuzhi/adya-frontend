@@ -14,8 +14,8 @@ export default function HeaderActions({ searchOpen, onToggleSearch }) {
 
   useEffect(() => {
     const updateCustomer = () => setCustomer(getCurrentCustomer());
-    window.addEventListener("adya-auth-change", updateCustomer);
-    return () => window.removeEventListener("adya-auth-change", updateCustomer);
+    window.addEventListener("ESTEE-auth-change", updateCustomer);
+    return () => window.removeEventListener("ESTEE-auth-change", updateCustomer);
   }, []);
 
   const accountLink = customer ? "/account" : "/login";

@@ -1,16 +1,28 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ImagePlus, Star, X } from "lucide-react";
+import { ImagePlus, Star, X, Video } from "lucide-react";
 import { getCustomerToken } from "../../services/auth.service";
 import { submitProductReview } from "../../services/reviews.service";
 
+const MAX_IMAGES = 5;
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+const ALLOWED_VIDEO_TYPES = [
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+];
+
 export default function ReviewForm({ productId, onSubmitted }) {
   const fileInputRef = useRef(null);
+  const videoInputRef = useRef(null);
 
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [text, setText] = useState("");
   const [images, setImages] = useState([]);
+  const [video, setVideo] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -22,20 +34,28 @@ export default function ReviewForm({ productId, onSubmitted }) {
     url: URL.createObjectURL(image),
   }));
 
+  const videoPreview = video ? URL.createObjectURL(video) : "";
+
   useEffect(() => {
     return () => {
-      imagePreviews.forEach((image) => URL.revokeObjectURL(image.url));
+      imagePreviews.forEach((image) =>
+        URL.revokeObjectURL(image.url)
+      );
+
+      if (videoPreview) {
+        URL.revokeObjectURL(videoPreview);
+      }
     };
-  }, [images]);
+  }, [images, video]);
 
   function handleImageSelection(event) {
     const selectedFiles = Array.from(event.target.files || []);
-    const remainingSlots = 5 - images.length;
+    const remainingSlots = MAX_IMAGES - images.length;
 
     const validFiles = selectedFiles.filter(
       (file) =>
         file.type.startsWith("image/") &&
-        file.size <= 5 * 1024 * 1024
+        file.size <= MAX_IMAGE_SIZE
     );
 
     if (selectedFiles.length > remainingSlots) {
@@ -58,6 +78,34 @@ export default function ReviewForm({ productId, onSubmitted }) {
     setImages((current) =>
       current.filter((_, imageIndex) => imageIndex !== index)
     );
+  }
+
+  function handleVideoSelection(event) {
+    const selectedFile = event.target.files?.[0];
+
+    if (!selectedFile) {
+      return;
+    }
+
+    if (!ALLOWED_VIDEO_TYPES.includes(selectedFile.type)) {
+      setError("Choose an MP4, WebM or MOV video.");
+      event.target.value = "";
+      return;
+    }
+
+    if (selectedFile.size > MAX_VIDEO_SIZE) {
+      setError("Review videos must be 50 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
+    setError("");
+    setVideo(selectedFile);
+    event.target.value = "";
+  }
+
+  function removeVideo() {
+    setVideo(null);
   }
 
   async function handleSubmit(event) {
@@ -87,12 +135,14 @@ export default function ReviewForm({ productId, onSubmitted }) {
         rating,
         text,
         images,
+        video,
       });
 
       setSuccess(true);
       setRating(0);
       setText("");
       setImages([]);
+      setVideo(null);
 
       if (onSubmitted) {
         onSubmitted();
@@ -243,7 +293,7 @@ export default function ReviewForm({ productId, onSubmitted }) {
             </div>
           ))}
 
-          {images.length < 5 && (
+          {images.length < MAX_IMAGES && (
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
@@ -258,7 +308,7 @@ export default function ReviewForm({ productId, onSubmitted }) {
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp,image/gif"
           multiple
           onChange={handleImageSelection}
           className="hidden"
@@ -266,6 +316,61 @@ export default function ReviewForm({ productId, onSubmitted }) {
 
         <p className="mt-2 text-[11px] text-[#93877D]">
           Maximum 5 images, 5 MB per image.
+        </p>
+      </div>
+
+      <div className="mt-6">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#67594E]">
+          Review video
+        </label>
+
+        <div className="mt-3">
+          {video ? (
+            <div className="max-w-sm border border-[#E9E0D5] bg-[#FAF8F3] p-3">
+              <video
+                src={videoPreview}
+                controls
+                playsInline
+                className="w-full bg-black max-h-64"
+              />
+
+              <div className="flex items-center justify-between gap-3 mt-3">
+                <span className="truncate text-xs text-[#67594E]">
+                  {video.name}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={removeVideo}
+                  className="flex shrink-0 items-center gap-1 text-xs text-[#792431]"
+                >
+                  <X size={14} />
+                  Remove
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => videoInputRef.current?.click()}
+              className="flex min-h-20 w-full max-w-sm items-center justify-center gap-3 border border-dashed border-[#CDBEAC] bg-[#FAF8F3] px-5 py-4 text-[#927E6E] transition hover:border-[#A77B27] hover:text-[#792431]"
+            >
+              <Video size={22} strokeWidth={1.5} />
+              <span className="text-sm">Add a video</span>
+            </button>
+          )}
+        </div>
+
+        <input
+          ref={videoInputRef}
+          type="file"
+          accept="video/mp4,video/webm,video/quicktime"
+          onChange={handleVideoSelection}
+          className="hidden"
+        />
+
+        <p className="mt-2 text-[11px] text-[#93877D]">
+          One video maximum. MP4, WebM or MOV. Up to 50 MB.
         </p>
       </div>
 

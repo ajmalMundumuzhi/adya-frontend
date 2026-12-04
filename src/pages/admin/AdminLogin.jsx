@@ -48,7 +48,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-md border border-[#B49A68]/35 bg-white/60 p-7 shadow-sm sm:p-10">
         <div className="mb-9 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8B7047]">
-            ADYA
+            ESTEE
           </p>
 
           <h1 className="mt-4 font-display text-3xl">
@@ -136,7 +136,7 @@ export default function AdminLogin() {
         </form>
 
         <p className="mt-8 text-center text-xs text-[#493829]/50">
-          ADYA Store Management
+          ESTEE Store Management
         </p>
       </div>
     </main>

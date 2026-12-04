@@ -301,7 +301,7 @@ export default function Checkout() {
     <main className="px-4 py-10 mx-auto max-w-7xl sm:px-6 lg:px-8">
       <div className="mb-8">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
-          ADYA / Checkout
+          ESTEE / Checkout
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-stone-900">
           Complete your order

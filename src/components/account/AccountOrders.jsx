@@ -79,7 +79,7 @@ function OrderDetails({ order, formatPrice }) {
               {item.image ? (
                 <img
                   src={item.image}
-                  alt={item.productName || "ADYA product"}
+                  alt={item.productName || "Estee product"}
                   className="object-cover w-full h-full"
                 />
               ) : (
@@ -91,7 +91,7 @@ function OrderDetails({ order, formatPrice }) {
 
             <div className="flex-1 min-w-0">
               <h5 className="font-medium">
-                {item.productName || "ADYA product"}
+                {item.productName || "ESTEE product"}
               </h5>
 
               <p className="mt-1 text-xs text-[#493829]/65">

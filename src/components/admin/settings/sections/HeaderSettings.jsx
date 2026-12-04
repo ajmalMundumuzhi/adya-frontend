@@ -4,7 +4,7 @@ import { getSetting, saveSetting } from "../../../../services/admin/settings.ser
 
 const DEFAULT_SETTINGS = {
   questionsHeading: "Any questions",
-  email: "support@houseofadya.com",
+  email: "support@houseofESTEE.com",
   navigation: {
     home: "Home",
     shop: "Shop All",

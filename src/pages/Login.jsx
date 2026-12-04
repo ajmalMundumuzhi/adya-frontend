@@ -89,7 +89,7 @@ const Login = () => {
           <Link to="/" className="relative z-10 inline-flex items-center w-fit">
             <img
               src="/images/logo.png"
-              alt="ADYA"
+              alt="ESTEE"
               className="h-14 w-auto max-w-[220px] object-contain"
             />
           </Link>
@@ -122,7 +122,7 @@ const Login = () => {
           </div>
 
           <div className="relative z-10 flex items-center justify-between border-t border-[#493829]/20 pt-5 text-xs text-[#493829]/70">
-            <span>© {new Date().getFullYear()} ADYA</span>
+            <span>© {new Date().getFullYear()} ESTEE</span>
             <span>Crafted with heritage</span>
           </div>
         </section>
@@ -132,7 +132,7 @@ const Login = () => {
             <Link to="/" className="inline-flex items-center">
               <img
                 src="/images/logo.png"
-                alt="ADYA"
+                alt="ESTEE"
                 className="h-12 w-auto max-w-[180px] object-contain"
               />
             </Link>
@@ -157,7 +157,7 @@ const Login = () => {
               </p>
 
               <h2 className="text-4xl font-medium font-display sm:text-5xl">
-                Sign in to ADYA
+                Sign in to ESTEE
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-[#493829]/65 sm:text-base">
@@ -299,7 +299,7 @@ const Login = () => {
             <div className="flex items-center gap-4 my-7">
               <div className="h-px flex-1 bg-[#493829]/10" />
               <span className="text-xs uppercase tracking-[0.15em] text-[#493829]/45">
-                New to ADYA?
+                New to ESTEE?
               </span>
               <div className="h-px flex-1 bg-[#493829]/10" />
             </div>
@@ -333,7 +333,7 @@ const Login = () => {
           </div>
 
           <div className="border-t border-[#493829]/10 pt-5 text-center text-xs text-[#493829]/50 lg:hidden">
-            © {new Date().getFullYear()} ADYA. All rights reserved.
+            © {new Date().getFullYear()} ESTEE. All rights reserved.
           </div>
         </section>
       </div>

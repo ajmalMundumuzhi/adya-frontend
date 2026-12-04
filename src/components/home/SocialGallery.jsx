@@ -15,7 +15,7 @@ export default function SocialGallery() {
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-9 bg-[#B49A68]" />
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#493829] sm:text-xs">
-              The ADYA style journal
+              The ESTEE style journal
             </p>
           </div>
 
@@ -39,7 +39,7 @@ export default function SocialGallery() {
             </span>
             <div>
               <p className="text-sm font-medium text-[#493829]">
-                ADYA style journal
+                ESTEE style journal
               </p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#493829]/65">
                 Inspired by tradition
@@ -60,7 +60,7 @@ export default function SocialGallery() {
           <a
             key={item.alt}
             href="#social-gallery"
-            aria-label={`Explore the ADYA style journal: ${item.alt}`}
+            aria-label={`Explore the ESTEE style journal: ${item.alt}`}
             className={`group relative block overflow-hidden rounded-sm bg-[#D4BC98] shadow-[0_4px_18px_rgba(73,56,41,0.08)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_16px_35px_rgba(73,56,41,0.18)] ${
               index === 1 || index === 4 ? 'hidden sm:block' : ''
             }`}

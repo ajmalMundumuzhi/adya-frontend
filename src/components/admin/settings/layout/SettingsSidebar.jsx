@@ -12,6 +12,7 @@ import {
   Share2,
   FileText,
   Package,
+  CircleHelp,
 } from "lucide-react";
 
 const SECTION_ICONS = {
@@ -27,6 +28,7 @@ const SECTION_ICONS = {
   footer: PanelBottom,
   socialMedia: Share2,
   policies: FileText,
+  faq: CircleHelp,
   inventory: Package,
 };
 
@@ -38,8 +40,8 @@ export default function SettingsSidebar({
   const groups = ["Website", "Pages", "Store"];
 
   return (
-    <aside className="w-full shrink-0 rounded-xl border border-stone-200 bg-white p-3 xl:sticky xl:top-6 xl:w-64">
-      <p className="px-3 pb-3 pt-2 text-xs font-semibold uppercase tracking-wider text-stone-400">
+    <aside className="w-full p-3 bg-white border shrink-0 rounded-xl border-stone-200 xl:sticky xl:top-6 xl:w-64">
+      <p className="px-3 pt-2 pb-3 text-xs font-semibold tracking-wider uppercase text-stone-400">
         Settings menu
       </p>
 

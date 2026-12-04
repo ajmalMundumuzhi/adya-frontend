@@ -89,10 +89,10 @@ export default function Account() {
       setCustomer(getCurrentCustomer());
     };
 
-    window.addEventListener("adya-auth-change", updateCustomer);
+    window.addEventListener("ESTEE-auth-change", updateCustomer);
 
     return () => {
-      window.removeEventListener("adya-auth-change", updateCustomer);
+      window.removeEventListener("ESTEE-auth-change", updateCustomer);
     };
   }, []);
 
@@ -263,7 +263,7 @@ export default function Account() {
                   </>
                 ) : (
                   <p className="text-center text-xs leading-5 text-[#493829]/65">
-                    Welcome to your ADYA account.
+                    Welcome to your ESTEE account.
                   </p>
                 )}
               </div>
@@ -317,7 +317,7 @@ export default function Account() {
 
                   <p className="mt-3 text-sm leading-7 text-[#493829]/70">
                     {isLoggedIn
-                      ? `Welcome back, ${customer.name}. Manage your ADYA shopping experience here.`
+                      ? `Welcome back, ${customer.name}. Manage your ESTEE shopping experience here.`
                       : "Sign in to access your personal shopping experience."}
                   </p>
                 </div>
@@ -533,7 +533,7 @@ export default function Account() {
                         getWishlistProduct(item);
 
                       const productId = getId(item.productId);
-                      const productName = product?.name || "ADYA saree";
+                      const productName = product?.name || "ESTEE saree";
 
                       const productPath = product
                         ? `/product/${product.slug || product._id}`
@@ -628,7 +628,7 @@ export default function Account() {
                 </h2>
 
                 <p className="mt-3 text-sm leading-7 text-[#493829]/70">
-                  Keep track of the reviews you have shared with ADYA.
+                  Keep track of the reviews you have shared with ESTEE.
                 </p>
 
                 {!isLoggedIn ? (
@@ -686,7 +686,7 @@ export default function Account() {
                           ? review.productId
                           : null;
 
-                      const productName = product?.name || "ADYA saree";
+                      const productName = product?.name || "ESTEE saree";
 
                       const productPath = product
                         ? `/product/${product.slug || product._id}`
@@ -832,7 +832,7 @@ export default function Account() {
                       </h3>
 
                       <p className="mt-1 text-xs text-[#493829]/60">
-                        Your ADYA account information
+                        Your ESTEE account information
                       </p>
                     </div>
                   </div>
@@ -930,7 +930,7 @@ function AccountPanel({
           <UserRound size={27} strokeWidth={1.4} />
         </div>
 
-        <h3 className="mt-5 text-2xl font-display">Welcome to ADYA</h3>
+        <h3 className="mt-5 text-2xl font-display">Welcome to ESTEE</h3>
 
         <p className="mt-3 max-w-md text-sm leading-7 text-[#493829]/70">
           {description}

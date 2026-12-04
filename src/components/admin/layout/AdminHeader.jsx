@@ -39,7 +39,7 @@ export default function AdminHeader({ onMenuClick }) {
             Admin Panel
           </h2>
           <p className="hidden text-xs text-[#9b8878] sm:block">
-            Manage your ADYA store
+            Manage your ESTEE store
           </p>
         </div>
       </div>

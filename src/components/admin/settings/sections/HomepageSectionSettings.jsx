@@ -94,11 +94,11 @@ function ImageEditor({ value, onChange }) {
       </div>
 
       {value.image && (
-        <div className="overflow-hidden rounded-lg border border-gray-200">
+        <div className="overflow-hidden border border-gray-200 rounded-lg">
           <img
             src={value.image}
             alt={value.imageAlt || ""}
-            className="h-52 w-full object-cover"
+            className="object-cover w-full h-52"
           />
         </div>
       )}
@@ -239,7 +239,7 @@ export default function HomepageSectionSettings({ sectionKey }) {
   return (
     <form
       onSubmit={handleSave}
-      className="space-y-6 rounded-xl border border-gray-200 bg-white p-6"
+      className="p-6 space-y-6 bg-white border border-gray-200 rounded-xl"
     >
       <div>
         <h3 className="text-lg font-semibold text-gray-900">
@@ -276,7 +276,7 @@ export default function HomepageSectionSettings({ sectionKey }) {
           {homepageSettings.trustBenefits.map((benefit, index) => (
             <div
               key={index}
-              className="space-y-4 rounded-lg border border-gray-200 p-5"
+              className="p-5 space-y-4 border border-gray-200 rounded-lg"
             >
               <h4 className="text-sm font-semibold text-gray-800">
                 Benefit {index + 1}
@@ -305,13 +305,13 @@ export default function HomepageSectionSettings({ sectionKey }) {
       )}
 
       {error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+        <p className="p-3 text-sm text-red-600 rounded-lg bg-red-50">
           {error}
         </p>
       )}
 
       {success && (
-        <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+        <p className="p-3 text-sm text-green-700 rounded-lg bg-green-50">
           {success}
         </p>
       )}

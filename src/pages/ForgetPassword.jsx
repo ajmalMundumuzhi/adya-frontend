@@ -46,7 +46,7 @@ export default function ForgotPassword() {
         <div className="hidden flex-col justify-between bg-[#493829] p-10 text-[#F8F3E8] md:flex lg:p-14">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-[#C8AE7A]">
-              ADYA
+              ESTEE
             </p>
 
             <h1 className="mt-12 font-serif text-4xl leading-tight lg:text-5xl">
@@ -57,7 +57,7 @@ export default function ForgotPassword() {
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-[#E2D6C5]">
               Timeless elegance, woven into every thread. Your journey with
-              ADYA is always worth returning to.
+              ESTEE is always worth returning to.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export default function ForgotPassword() {
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-[#82776E]">
-                Enter the email address associated with your ADYA account.
+                Enter the email address associated with your ESTEE account.
                 We'll send you a link to reset your password.
               </p>
             </div>

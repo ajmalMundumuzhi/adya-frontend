@@ -10,11 +10,11 @@ const DEFAULT_POLICIES = {
     title: "Privacy Policy",
     eyebrow: "Your privacy matters",
     description:
-      "At Adya by Anjana, we value your trust. Learn how we collect, use and protect your personal information when you visit our website or shop with us.",
+      "At ESTEE by Anjana, we value your trust. Learn how we collect, use and protect your personal information when you visit our website or shop with us.",
     badge: "Privacy and personal information",
     contactTitle: "Questions about your privacy?",
     contactDescription:
-      "If you have questions about how your information is handled, please contact the ADYA team through the contact details published on our website.",
+      "If you have questions about how your information is handled, please contact the ESTEE team through the contact details published on our website.",
     contactLabel: "Contact us",
     sections: [
       {
@@ -22,7 +22,7 @@ const DEFAULT_POLICIES = {
         label: "01 / Introduction",
         title: "1. About this policy",
         content:
-          "Adya by Anjana respects your privacy. This policy explains how [Anjana Karun], trading as Adya by Anjana, collects, holds, uses and shares personal information when you browse our website, buy from us or contact us.",
+          "ESTEE by Anjana respects your privacy. This policy explains how [Anjana Karun], trading as ESTEE by Anjana, collects, holds, uses and shares personal information when you browse our website, buy from us or contact us.",
       },
       {
         id: "information",
@@ -44,11 +44,11 @@ const DEFAULT_POLICIES = {
     title: "Terms & Conditions",
     eyebrow: "Legal information",
     description:
-      "Please read these terms carefully before shopping with Adya by Anjana. They explain how our online boutique operates and the terms that apply when you purchase from us.",
+      "Please read these terms carefully before shopping with ESTEE by Anjana. They explain how our online boutique operates and the terms that apply when you purchase from us.",
     badge: "Website use and purchases",
     contactTitle: "Need help with an order?",
     contactDescription:
-      "If you have a question about these terms, your purchase or delivery, please contact the ADYA team through the contact details published on our website.",
+      "If you have a question about these terms, your purchase or delivery, please contact the ESTEE team through the contact details published on our website.",
     contactLabel: "Contact us",
     sections: [
       {
@@ -56,7 +56,7 @@ const DEFAULT_POLICIES = {
         label: "01 / Introduction",
         title: "1. Overview",
         content:
-          "Welcome to Adya by Anjana. Our online boutique offers sarees to customers in the delivery locations shown at checkout. In these terms, “we”, “us” and “our” mean the legal operator identified above. “You” means the person browsing our website or placing an order.\n\nThese terms explain website use and purchases from our store. Please read them and our Returns & Refunds Policy before ordering.",
+          "Welcome to ESTEE by Anjana. Our online boutique offers sarees to customers in the delivery locations shown at checkout. In these terms, “we”, “us” and “our” mean the legal operator identified above. “You” means the person browsing our website or placing an order.\n\nThese terms explain website use and purchases from our store. Please read them and our Returns & Refunds Policy before ordering.",
       },
       {
         id: "accounts",
@@ -120,7 +120,7 @@ const DEFAULT_POLICIES = {
     title: "Returns & Refunds Policy",
     eyebrow: "Shopping with confidence",
     description:
-      "Find out how to contact us about a product problem, arrange a return, and understand the refund process when shopping with Adya by Anjana.",
+      "Find out how to contact us about a product problem, arrange a return, and understand the refund process when shopping with ESTEE by Anjana.",
     badge: "Returns, remedies and refunds",
     contactTitle: "Need help with a return?",
     contactDescription:
@@ -146,7 +146,7 @@ const DEFAULT_POLICIES = {
         label: "03 / Return process",
         title: "4. How to return an item",
         content:
-          "Email support@adyabyanjana.com.au with your order number or other reasonable proof of purchase, the item and your reason for return.\n\nTracking is recommended so the parcel can be located; postage insurance is optional. Keep your postage receipt. Contacting us first helps us process your return, but lack of prior authorisation does not itself remove a statutory entitlement.",
+          "Email support@ESTEEbyanjana.com.au with your order number or other reasonable proof of purchase, the item and your reason for return.\n\nTracking is recommended so the parcel can be located; postage insurance is optional. Keep your postage receipt. Contacting us first helps us process your return, but lack of prior authorisation does not itself remove a statutory entitlement.",
       },
       {
         id: "refunds-exchanges",

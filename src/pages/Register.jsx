@@ -129,7 +129,7 @@ const Register = () => {
           <Link to="/" className="relative z-10 inline-flex items-center w-fit">
             <img
               src="/images/logo.png"
-              alt="ADYA"
+              alt="ESTEE"
               className="h-14 w-auto max-w-[220px] object-contain"
             />
           </Link>
@@ -144,7 +144,7 @@ const Register = () => {
               <br />
               Your style.
               <br />
-              <span className="italic">Your ADYA.</span>
+              <span className="italic">Your ESTEE.</span>
             </h1>
 
             <p className="mt-7 max-w-md text-base leading-8 text-[#493829]/75">
@@ -169,7 +169,7 @@ const Register = () => {
           </div>
 
           <div className="relative z-10 flex items-center justify-between border-t border-[#493829]/20 pt-5 text-xs text-[#493829]/70">
-            <span>© {new Date().getFullYear()} ADYA</span>
+            <span>© {new Date().getFullYear()} ESTEE</span>
             <span>Crafted with heritage</span>
           </div>
         </section>
@@ -179,7 +179,7 @@ const Register = () => {
             <Link to="/" className="inline-flex items-center">
               <img
                 src="/images/logo.png"
-                alt="ADYA"
+                alt="ESTEE"
                 className="h-12 w-auto max-w-[180px] object-contain"
               />
             </Link>
@@ -208,7 +208,7 @@ const Register = () => {
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-[#493829]/65 sm:text-base">
-                Create your ADYA account and make every shopping experience
+                Create your ESTEE account and make every shopping experience
                 more personal.
               </p>
             </div>
@@ -519,7 +519,7 @@ const Register = () => {
           </div>
 
           <div className="border-t border-[#493829]/10 pt-5 text-center text-xs text-[#493829]/50 lg:hidden">
-            © {new Date().getFullYear()} ADYA. All rights reserved.
+            © {new Date().getFullYear()} ESTEE. All rights reserved.
           </div>
         </section>
       </div>

@@ -1,9 +1,9 @@
 export const SITE = {
-  name: 'ADYA',
-  tagline: 'Sarees for Every Story',
-  description: 'A considered edit of Indian-inspired sarees for celebrations, everyday elegance and meaningful moments.',
-  phone: '+91 98765 43210',
-  email: 'support@houseofadya.com',
+  name: 'Estee',
+  tagline: '',
+  description: '',
+  phone: '9074837732',
+  email: 'este.estd@gmail.com',
 };
 
 export const ANNOUNCEMENTS = [

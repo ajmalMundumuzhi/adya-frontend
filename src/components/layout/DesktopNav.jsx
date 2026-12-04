@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
@@ -51,7 +50,7 @@ function CategoryLinks({ categories, closeMenu, level = 0 }) {
       {categories.map((category) => (
         <li key={category._id}>
           <NavLink
-            to={`/shop?category=${encodeURIComponent(category.slug || category._id)}`}
+            to={`/shop/${encodeURIComponent(category.slug || category._id)}`}
             onClick={closeMenu}
             className={({ isActive }) =>
               `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors ${

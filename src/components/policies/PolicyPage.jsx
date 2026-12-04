@@ -76,7 +76,7 @@ export default function PolicyPage({ policyKey }) {
 
           <div className="mt-7 flex flex-wrap items-center gap-3 text-xs text-[#493829]/65 sm:text-sm">
             <span className="rounded-full border border-[#B49A68]/40 bg-[#F8F3E8]/65 px-4 py-2">
-              Adya by Anjana
+              ESTEE by Anjana
             </span>
             <span>{policy.badge}</span>
           </div>
@@ -163,7 +163,7 @@ export default function PolicyPage({ policyKey }) {
 
             {policyKey === "returns" ? (
               <a
-                href="mailto:support@adyabyanjana.com.au"
+                href="mailto:support@ESTEEbyanjana.com.au"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#8D7045] transition hover:text-[#493829]"
               >
                 {policy.contactLabel}

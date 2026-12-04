@@ -204,7 +204,7 @@ export default function AddressManager() {
             Saved addresses
           </h2>
           <p className="mt-3 text-sm leading-6 text-[#493829]/65">
-            Manage the addresses where you would like your ADYA orders delivered.
+            Manage the addresses where you would like your Estee orders delivered.
           </p>
         </div>
 
@@ -237,7 +237,7 @@ export default function AddressManager() {
             No saved addresses yet
           </h3>
           <p className="mt-3 max-w-md text-sm leading-7 text-[#493829]/70">
-            Add your delivery address to make your next ADYA purchase easier.
+            Add your delivery address to make your next ESTEE purchase easier.
           </p>
           <button
             type="button"

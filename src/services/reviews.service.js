@@ -1,3 +1,4 @@
+
 import api from "./api";
 
 function getError(error, fallback) {
@@ -33,6 +34,7 @@ export async function submitProductReview({
   rating,
   text,
   images = [],
+  video = null,
 }) {
   try {
     const formData = new FormData();
@@ -42,8 +44,12 @@ export async function submitProductReview({
     formData.append("text", text.trim());
 
     images.forEach((image) => {
-      formData.append("images", image);
+      formData.append("images", image, image.name);
     });
+
+    if (video) {
+      formData.append("video", video, video.name);
+    }
 
     const response = await api.post("/reviews", formData);
 

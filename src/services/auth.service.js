@@ -1,8 +1,8 @@
 
 import api from "./api";
 
-const TOKEN_KEY = "adya-customer-token";
-const USER_KEY = "adya-customer-user";
+const TOKEN_KEY = "ESTEE-customer-token";
+const USER_KEY = "ESTEE-customer-user";
 
 function saveSession(data) {
   if (!data.token || !data.user) {
@@ -12,7 +12,7 @@ function saveSession(data) {
   localStorage.setItem(TOKEN_KEY, data.token);
   localStorage.setItem(USER_KEY, JSON.stringify(data.user));
 
-  window.dispatchEvent(new Event("adya-auth-change"));
+  window.dispatchEvent(new Event("ESTEE-auth-change"));
 
   return data.user;
 }
@@ -21,7 +21,7 @@ export function logoutCustomer() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 
-  window.dispatchEvent(new Event("adya-auth-change"));
+  window.dispatchEvent(new Event("ESTEE-auth-change"));
 }
 
 export async function loginCustomer(credentials) {

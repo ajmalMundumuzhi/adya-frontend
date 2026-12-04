@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -68,7 +67,7 @@ function MobileCategoryLinks({ categories, onClose, level = 0 }) {
       {categories.map((category) => (
         <li key={category._id}>
           <NavLink
-            to={`/shop?category=${encodeURIComponent(category.slug || category._id)}`}
+            to={`/shop/${encodeURIComponent(category.slug || category._id)}`}
             onClick={onClose}
             className={({ isActive }) =>
               `flex min-h-10 items-center px-3 text-sm transition-colors ${
@@ -157,10 +156,10 @@ export default function MobileNavigation({ open, onClose }) {
       setCustomer(getCurrentCustomer());
     };
 
-    window.addEventListener("adya-auth-change", updateCustomer);
+    window.addEventListener("ESTEE-auth-change", updateCustomer);
 
     return () => {
-      window.removeEventListener("adya-auth-change", updateCustomer);
+      window.removeEventListener("ESTEE-auth-change", updateCustomer);
     };
   }, []);
 
