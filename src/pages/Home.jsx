@@ -1,24 +1,20 @@
+
 import { useEffect, useState } from "react";
 import HeroSlideshow from "../components/home/HeroSlideshow";
 import CategorySection from "../components/home/CategorySection";
 import ProductSection from "../components/home/ProductSection";
-import BrandStory from "../components/home/BrandStory";
-import TrustBenefits from "../components/home/TrustBenefits";
-import Testimonials from "../components/home/Testimonials";
-import Newsletter from "../components/home/Newsletter";
-import SeasonalBanner from "../components/home/SeasonalBanner";
 import useHomepageSettings from "../hooks/useHomeSettings";
 import { getProducts } from "../services/store.service";
 import HighlightsMarquee from "../components/home/HighlightsMarquee";
 import AboutSection from "../components/home/AboutSection";
 import FaqSection from "../components/home/FaqSection";
 
-
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [bestsellerProducts, setBestsellerProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const homepage = useHomepageSettings();
 
   useEffect(() => {
@@ -29,34 +25,58 @@ export default function Home() {
         setLoading(true);
         setError("");
 
-        const [allProducts, markedBestsellers] = await Promise.all([
-          getProducts({ limit: 12 }),
-          getProducts({ isBestSeller: true, limit: 12 })
-        ]);
+        const allProducts = await getProducts({ limit: 100 });
 
-        const formatProducts = (items) => items
-          .filter((product) => product.isActive !== false)
-          .map((product) => ({
-            id: product.slug || product._id,
-            name: product.name,
-            price: Number(product.price) || 0,
-            compareAtPrice: product.compareAtPrice ?? null,
-            image: product.imagePath || product.images?.[0] || "",
-            backImage: product.images?.[1] || "",
-            tag: product.stock > 0 ? "In stock" : "Sold out",
-            to: `/product/${product.slug || product._id}`,
-          }));
+        const activeProducts = allProducts.filter(
+          (product) => product.isActive !== false
+        );
+
+        const markedBestsellers = activeProducts.filter(
+          (product) => product.isBestSeller === true
+        );
+
+        const formatProducts = (items) =>
+          items.map((product) => {
+            const productId =
+              product.slug || product._id || product.id;
+
+            const images = Array.isArray(product.images)
+              ? product.images
+              : [];
+
+            return {
+              id: productId,
+              name: product.name,
+              price: Number(product.price) || 0,
+              compareAtPrice: product.compareAtPrice ?? null,
+              image:
+                product.imagePath ||
+                product.image ||
+                images[0] ||
+                "",
+              backImage: images[1] || "",
+              tag:
+                Number(product.stock) > 0
+                  ? "In stock"
+                  : "Sold out",
+              to: `/product/${productId}`,
+            };
+          });
 
         if (!cancelled) {
-          setProducts(formatProducts(allProducts));
+          setProducts(formatProducts(activeProducts));
           setBestsellerProducts(formatProducts(markedBestsellers));
         }
       } catch (err) {
         if (!cancelled) {
-          setError("Unable to load products. Please try again later.");
+          setError(
+            "Unable to load products. Please try again later."
+          );
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
 
@@ -73,8 +93,9 @@ export default function Home() {
   return (
     <div>
       <HeroSlideshow />
+
       <CategorySection />
-      
+
       <ProductSection
         eyebrow="LOVED CLASSICS"
         title="Bestsellers"
@@ -84,7 +105,6 @@ export default function Home() {
         linkLabel="Shop all sarees"
         tone="soft"
       />
-      
 
       {loading && (
         <p className="py-8 text-sm text-center text-gray-500">
@@ -93,11 +113,11 @@ export default function Home() {
       )}
 
       {error && (
-        <p className="py-8 text-sm text-center text-red-600">{error}</p>
+        <p className="py-8 text-sm text-center text-red-600">
+          {error}
+        </p>
       )}
 
-      {/* <BrandStory /> */}
-      
       <ProductSection
         eyebrow={homepage.arrivals.eyebrow}
         title={homepage.arrivals.title}
@@ -106,13 +126,11 @@ export default function Home() {
         linkTo="/shop"
         linkLabel={homepage.arrivals.linkLabel}
       />
+
       <HighlightsMarquee />
+
       <AboutSection />
 
-      {/* <SeasonalBanner /> */}
-      {/* <TrustBenefits /> */}
-      {/* <Testimonials /> */}
-      {/* <Newsletter /> */}
       <FaqSection />
     </div>
   );
