@@ -428,7 +428,7 @@ export default function AddProduct() {
     );
   }
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-5xl space-y-6">
+    <form onSubmit={handleSubmit} className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Link
           to="/admin/products"
@@ -446,7 +446,7 @@ export default function AddProduct() {
         </div>
       </div>
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="px-4 py-3 text-sm text-red-700 border border-red-200 rounded-xl bg-red-50">
           {error}
         </div>
       )}
@@ -454,7 +454,7 @@ export default function AddProduct() {
         <h2 className="text-lg font-semibold text-[#4b2927]">
           Basic Information
         </h2>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 mt-5 sm:grid-cols-2">
           <label className={labelClass}>
             Product Name *
             <input
@@ -525,7 +525,7 @@ export default function AddProduct() {
                   setSubcategoryDropdownOpen((current) => !current)
                 }
               >
-                <span className="truncate font-normal">
+                <span className="font-normal truncate">
                   {!form.categoryId
                     ? "Select a category first"
                     : form.subcategoryIds.length
@@ -583,7 +583,7 @@ export default function AddProduct() {
               )}
             </div>
             {form.subcategoryIds.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mt-2">
                 {categories
                   .filter((category) =>
                     form.subcategoryIds.includes(category._id)
@@ -663,14 +663,14 @@ export default function AddProduct() {
                 <button
                   type="button"
                   onClick={() => removeVariant(variantIndex)}
-                  className="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                  className="p-2 text-red-600 rounded-lg hover:bg-red-50"
                   aria-label="Remove colour variant"
                 >
                   <Trash2 size={17} />
                 </button>
               )}
             </div>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 mt-5 sm:grid-cols-2">
               <label className={labelClass}>
                 Colour *
                 <input
@@ -718,20 +718,20 @@ export default function AddProduct() {
               </label>
               {(variant.images.length > 0 ||
                 variant.imageFiles.length > 0) && (
-                <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+                <div className="grid grid-cols-3 gap-3 mt-4 sm:grid-cols-5">
                   {variant.images.map((image, imageIndex) => (
                     <div key={`existing-${imageIndex}`} className="relative">
                       <img
                         src={image}
                         alt={`${variant.color} product`}
-                        className="h-28 w-full rounded-xl object-cover"
+                        className="object-cover w-full h-28 rounded-xl"
                       />
                       <button
                         type="button"
                         onClick={() =>
                           removeExistingImage(variantIndex, imageIndex)
                         }
-                        className="absolute right-1 top-1 rounded-full bg-white p-1 text-red-600 shadow"
+                        className="absolute p-1 text-red-600 bg-white rounded-full shadow right-1 top-1"
                         aria-label="Remove image"
                       >
                         <X size={14} />
@@ -743,14 +743,14 @@ export default function AddProduct() {
                       <img
                         src={URL.createObjectURL(file)}
                         alt={file.name}
-                        className="h-28 w-full rounded-xl object-cover"
+                        className="object-cover w-full h-28 rounded-xl"
                       />
                       <button
                         type="button"
                         onClick={() =>
                           removeNewImage(variantIndex, imageIndex)
                         }
-                        className="absolute right-1 top-1 rounded-full bg-white p-1 text-red-600 shadow"
+                        className="absolute p-1 text-red-600 bg-white rounded-full shadow right-1 top-1"
                         aria-label="Remove selected image"
                       >
                         <X size={14} />
@@ -760,7 +760,7 @@ export default function AddProduct() {
                 </div>
               )}
             </div>
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mt-7">
               <h4 className="font-medium text-[#4b2927]">Size Options</h4>
               <button
                 type="button"
@@ -777,7 +777,7 @@ export default function AddProduct() {
                   key={sizeIndex}
                   className="rounded-xl border border-[#eee8df] bg-[#fffdf9] p-4"
                 >
-                  <div className="mb-4 flex items-center justify-between">
+                  <div className="flex items-center justify-between mb-4">
                     <p className="text-sm font-medium text-[#715d50]">
                       Size {sizeIndex + 1}
                     </p>
@@ -992,7 +992,7 @@ export default function AddProduct() {
               <button
                 type="button"
                 onClick={() => removeDetail(index)}
-                className="flex h-11 items-center justify-center gap-2 rounded-lg border border-red-100 px-3 text-sm text-red-600 hover:bg-red-50"
+                className="flex items-center justify-center gap-2 px-3 text-sm text-red-600 border border-red-100 rounded-lg h-11 hover:bg-red-50"
               >
                 <Trash2 size={16} />
                 <span className="sm:hidden">Remove attribute</span>

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import HeroSlideshow from "../components/home/HeroSlideshow";
 import CategorySection from "../components/home/CategorySection";
@@ -17,6 +16,7 @@ import FaqSection from "../components/home/FaqSection";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
+  const [bestsellerProducts, setBestsellerProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const homepage = useHomepageSettings();
@@ -29,9 +29,12 @@ export default function Home() {
         setLoading(true);
         setError("");
 
-        const data = await getProducts({ limit: 12 });
+        const [allProducts, markedBestsellers] = await Promise.all([
+          getProducts({ limit: 12 }),
+          getProducts({ isBestSeller: true, limit: 12 })
+        ]);
 
-        const formattedProducts = data
+        const formatProducts = (items) => items
           .filter((product) => product.isActive !== false)
           .map((product) => ({
             id: product.slug || product._id,
@@ -44,7 +47,10 @@ export default function Home() {
             to: `/product/${product.slug || product._id}`,
           }));
 
-        if (!cancelled) setProducts(formattedProducts);
+        if (!cancelled) {
+          setProducts(formatProducts(allProducts));
+          setBestsellerProducts(formatProducts(markedBestsellers));
+        }
       } catch (err) {
         if (!cancelled) {
           setError("Unable to load products. Please try again later.");
@@ -62,7 +68,7 @@ export default function Home() {
   }, []);
 
   const arrivals = products.slice(0, 4);
-  const bestsellers = products.slice(0, 3);
+  const bestsellers = bestsellerProducts.slice(0, 3);
 
   return (
     <div>

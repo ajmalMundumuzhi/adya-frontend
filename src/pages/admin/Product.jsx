@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   getProducts,
+  updateProduct,
   deactivateProduct
 } from "../../services/admin/products.service";
 
@@ -50,6 +51,7 @@ export default function Products() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionId, setActionId] = useState(null);
+  const [bestSellerActionId, setBestSellerActionId] = useState(null);
 
   const loadProducts = useCallback(async () => {
     setLoading(true);
@@ -76,6 +78,28 @@ export default function Products() {
     const timer = setTimeout(loadProducts, 350);
     return () => clearTimeout(timer);
   }, [loadProducts]);
+
+  async function handleBestSellerToggle(product) {
+    const nextValue = !Boolean(product.isBestSeller);
+
+    setBestSellerActionId(product._id);
+    setError("");
+
+    try {
+      await updateProduct(product._id, { isBestSeller: nextValue });
+      setProducts((current) =>
+        current.map((item) =>
+          item._id === product._id
+            ? { ...item, isBestSeller: nextValue }
+            : item
+        )
+      );
+    } catch (err) {
+      setError(err.message || "Unable to update Best Seller status");
+    } finally {
+      setBestSellerActionId(null);
+    }
+  }
 
   async function handleDeactivate(product) {
     const confirmed = window.confirm(
@@ -199,6 +223,7 @@ export default function Products() {
                 <th className="px-5 py-4 font-medium">Price</th>
                 <th className="px-5 py-4 font-medium">Stock</th>
                 <th className="px-5 py-4 font-medium">Status</th>
+                <th className="px-5 py-4 font-medium">Best Seller</th>
                 <th className="px-5 py-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
@@ -207,7 +232,7 @@ export default function Products() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="7"
                     className="px-5 py-16 text-center text-sm text-[#927e6e]"
                   >
                     Loading products...
@@ -216,7 +241,7 @@ export default function Products() {
               ) : products.length === 0 ? (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="7"
                     className="px-5 py-16 text-center text-sm text-[#927e6e]"
                   >
                     No products found.
@@ -271,6 +296,36 @@ export default function Products() {
                     <td className="px-5 py-4">
                       <span className="px-3 py-1 text-xs font-medium text-green-700 rounded-full bg-green-50">
                         Active
+                      </span>
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={Boolean(product.isBestSeller)}
+                        aria-label={`Mark ${product.name} as Best Seller`}
+                        title={product.isBestSeller ? "Remove from Best Sellers" : "Add to Best Sellers"}
+                        onClick={() => handleBestSellerToggle(product)}
+                        disabled={bestSellerActionId === product._id}
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#8b6257] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 ${
+                          product.isBestSeller ? "bg-[#5b302e]" : "bg-[#d8cfc5]"
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+                            product.isBestSeller ? "translate-x-6" : "translate-x-1"
+                          }`}
+                        />
+                      </button>
+                      <span className={`ml-2 text-xs font-medium ${
+                        product.isBestSeller ? "text-[#5b302e]" : "text-[#a18c7c]"
+                      }`}>
+                        {bestSellerActionId === product._id
+                          ? "Saving..."
+                          : product.isBestSeller
+                            ? "On"
+                            : "Off"}
                       </span>
                     </td>
 
